@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>炸金花 · 信息页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fde3cf 0%, #f8cba8 50%, #f5b88a 100%);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.4rem 1.2rem;
+      line-height: 1.6;
+      color: #3b2a1c;
+    }
+
+    .card {
+      max-width: 760px;
+      width: 100%;
+      background: #fffffffb;
+      backdrop-filter: blur(1px);
+      border-radius: 40px;
+      box-shadow: 0 18px 32px -8px rgba(110, 60, 20, 0.22), 0 6px 12px rgba(0,0,0,0.03);
+      padding: 2.8rem 2.6rem;
+      transition: box-shadow 0.25s;
+      border: 1px solid rgba(255, 220, 190, 0.4);
+    }
+
+    .card:hover {
+      box-shadow: 0 22px 40px -10px rgba(130, 70, 24, 0.28);
+    }
+
+    /* hero 视觉区 */
+    .hero-visual {
+      margin-bottom: 2.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-visual .icon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #fceae2;
+      padding: 0.45rem 1.4rem 0.45rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      color: #6f4f33;
+      border: 1px solid #eddac9;
+      margin-bottom: 1rem;
+    }
+
+    .hero-visual h1 {
+      font-size: 2.7rem;
+      font-weight: 550;
+      letter-spacing: -0.01em;
+      background: linear-gradient(130deg, #9a5e3a, #b9764b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.4rem;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      color: #6c4d33;
+      font-size: 1rem;
+      background: rgba(249, 219, 196, 0.5);
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-weight: 400;
+      backdrop-filter: blur(2px);
+    }
+
+    /* 用途卡片网格 */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.2rem;
+      margin: 2rem 0 1.8rem;
+    }
+
+    .usage-card {
+      background: #faf3ed;
+      border-radius: 28px;
+      padding: 1.3rem 1rem 1rem 1.3rem;
+      border: 1px solid #e6d3c2;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .usage-card:hover {
+      background: #f6e7db;
+      transform: translateY(-3px);
+    }
+
+    .usage-card .emoji-label {
+      font-size: 1.5rem;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .usage-card h3 {
+      font-size: 1.1rem;
+      font-weight: 570;
+      color: #4e3625;
+      margin-bottom: 0.3rem;
+    }
+
+    .usage-card p {
+      font-size: 0.9rem;
+      color: #5b4430;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+
+    /* 适合人群 */
+    .audience-section {
+      margin: 2rem 0 1.8rem;
+      background: #f8ede4;
+      border-radius: 32px;
+      padding: 1.4rem 1.8rem;
+      border-left: 5px solid #ce9f7b;
+    }
+
+    .audience-section h2 {
+      font-weight: 530;
+      font-size: 1.3rem;
+      color: #533f2b;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .audience-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 0.9rem;
+    }
+
+    .audience-tags span {
+      background: white;
+      padding: 0.25rem 1rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      border: 1px solid #ddcbbb;
+      color: #4b3a28;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    /* 自然链接段落 */
+    .link-paragraph {
+      background: #f7efe8;
+      padding: 1.5rem 1.8rem;
+      border-radius: 30px;
+      margin: 1.8rem 0 1.2rem;
+      border: 1px solid #e2cebc;
+    }
+
+    .link-paragraph p {
+      font-size: 0.98rem;
+      color: #3f2f1f;
+      margin-bottom: 0.5rem;
+    }
+
+    .link-paragraph a {
+      color: #954f2a;
+      background: #ffeada;
+      text-decoration: none;
+      font-weight: 530;
+      padding: 0.15rem 0.7rem;
+      border-radius: 40px;
+      transition: background 0.2s, color 0.15s;
+      white-space: nowrap;
+      border: 1px solid #dbb89b;
+    }
+
+    .link-paragraph a:hover {
+      background: #dbb294;
+      color: #2d1c0e;
+    }
+
+    .link-paragraph .meta-note {
+      font-size: 0.85rem;
+      color: #6a5541;
+      margin-top: 0.3rem;
+      display: block;
+      opacity: 0.8;
+    }
+
+    /* 附加提示 / FAQ 摘要 */
+    .faq-mini {
+      margin-top: 2rem;
+      border-top: 1px dashed #dcc6b3;
+      padding-top: 1.4rem;
+    }
+
+    .faq-mini details {
+      margin-bottom: 0.7rem;
+      background: #f7eee7;
+      border-radius: 40px;
+      padding: 0.4rem 1.2rem;
+      border: 1px solid #e6d0bd;
+    }
+
+    .faq-mini summary {
+      font-weight: 510;
+      color: #4b3522;
+      cursor: pointer;
+      padding: 0.3rem 0;
+      font-size: 0.95rem;
+    }
+
+    .faq-mini details p {
+      padding: 0.4rem 0.2rem 0.8rem;
+      font-size: 0.9rem;
+      color: #4a3826;
+    }
+
+    /* 底部 */
+    .footer-note {
+      margin-top: 2.2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #7b5e46;
+      border-top: 1px solid #edd9c7;
+      padding-top: 1.4rem;
+      opacity: 0.8;
+    }
+
+    /* 响应式 */
+    @media (max-width: 540px) {
+      .card {
+        padding: 1.8rem 1.2rem;
+        border-radius: 30px;
+      }
+      .hero-visual h1 {
+        font-size: 2rem;
+      }
+      .grid-cards {
+        grid-template-columns: 1fr;
+      }
+      .audience-section {
+        padding: 1rem 1.2rem;
+      }
+      .link-paragraph {
+        padding: 1rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  
+  <!-- 主视觉 -->
+  <div class="hero-visual">
+    <div class="icon-badge">
+      <span>🃏</span> 稳定入口 · 页面说明
+    </div>
+    <h1>炸金花 · 玩法信息</h1>
+    <div class="hero-sub">◈ 牌型 · 场景 · 人群 ◈</div>
+  </div>
+
+  <!-- 用途卡片区 -->
+  <div class="grid-cards">
+    <div class="usage-card">
+      <span class="emoji-label">🎯</span>
+      <h3>快速了解规则</h3>
+      <p>豹子、同花顺、金花…… 常见牌型大小与比牌逻辑，一目了然。</p>
+    </div>
+    <div class="usage-card">
+      <span class="emoji-label">🧩</span>
+      <h3>场景适配</h3>
+      <p>无论朋友小聚还是线上休闲，这副牌都能撑起轻松氛围。</p>
+    </div>
+    <div class="usage-card">
+      <span class="emoji-label">📋</span>
+      <h3>术语参考</h3>
+      <p>“闷牌”“暗牌”“比牌” 等常用说法，新手也能跟上节奏。</p>
+    </div>
+  </div>
+
+  <!-- 适合人群 -->
+  <div class="audience-section">
+    <h2>👥 适合人群</h2>
+    <div class="audience-tags">
+      <span>刚接触纸牌游戏的新手</span>
+      <span>喜欢短平快对局的玩家</span>
+      <span>线下聚会组织者</span>
+      <span>想了解传统玩法的爱好者</span>
+      <span>寻找稳定规则入口的朋友</span>
+    </div>
+  </div>
+
+  <!-- 自然链接段落：稳定入口 + 页面说明 -->
+  <div class="link-paragraph">
+    <p>🔗 如果你对这款经典玩法感兴趣，想要一份规则稳定、方便随时查阅的介绍页，可以直接参考 <a href="https://main-zjh.com">炸金花</a> 里的内容结构。页面没有多余的跳转干扰，从牌型到比牌顺序都做了清晰梳理，适合自己看也适合转发给朋友。</p>
+    <p>📌 这个站点更像一个安静的说明角，没有频繁更新的动态，也没有复杂的注册流程，点进去就能看到完整的玩法说明。不少玩家把它当作快速确认规则的小手册。</p>
+    <span class="meta-note">—— 基于实际页面内容整理，信息保持克制。</span>
+  </div>
+
+  <!-- FAQ 摘要 (两个常见问题) -->
+  <div class="faq-mini">
+    <details>
+      <summary>❓ 炸金花里“金花”和“顺金”有什么区别？</summary>
+      <p>金花指三张同花色但不连续（如红桃2、5、9）；顺金（同花顺）指三张同花色且数字连续（如黑桃5、6、7）。顺金大于金花，仅小于豹子。</p>
+    </details>
+    <details>
+      <summary>❓ 为什么说这个页面适合当稳定入口？</summary>
+      <p>页面结构偏向静态说明，没有弹窗或频繁改版，规则部分保留传统版本，适合长期作为规则查阅点，也适合第一次了解这个玩法的朋友。</p>
+    </details>
+  </div>
+
+  <!-- 底部 -->
+  <div class="footer-note">
+    <span>内容仅供参考 · 玩法以实际约定为准</span>
+  </div>
+</div>
+</body>
+</html>
